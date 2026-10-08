@@ -1,0 +1,26 @@
+[Unit]
+Description=RTD Logger local Dash web interface
+After=network.target rtd-acquisition.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/rtd_logger
+Environment=RTD_DATABASE=/var/lib/rtd-logger/rtd_logger.sqlite3
+Environment=RTD_HOST=0.0.0.0
+Environment=RTD_PORT=8050
+EnvironmentFile=-/etc/rtd-logger.env
+StateDirectory=rtd-logger
+StateDirectoryMode=0750
+UMask=0007
+ExecStart=/home/pi/rtd_logger/.venv/bin/python -m rtd_logger.web
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

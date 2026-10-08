@@ -1,0 +1,14 @@
+# Calibration procedure
+
+Calibration applies a separate linear profile to each channel: `corrected = a × original + b`. It changes future corrected values only. The original conversion and resistance remain stored. If no profile is active, corrected values are empty and the interface labels the original reading as uncalibrated.
+
+Use a well-stirred bath and a reference thermometer whose model, certificate, and uncertainty you can record. The heater is manual and is not controlled by the application. Keep electronics dry; immerse probes to comparable depths without letting them touch the vessel. Different probes can settle at different rates.
+
+1. With collection running, place all selected probes and the reference in the bath. Stir continuously. At room temperature, wait for the reference and probes to settle.
+2. In Calibration, mark a sample for the selected channels. The capture freezes each channel's latest completed original reading and timestamp before reference entry. Review capture age, fault state, and nearby spread/drift. Do not enter a reference for stale, faulted, or visibly unsettled data.
+3. Enter the reference thermometer's observed temperature, not the heater setting. Record reference model, certificate, and uncertainty where known; missing information is explicitly shown as not recorded.
+4. Repeat at approximately 30 °C, 40 °C, and 50 °C while stirring and allowing adequate stabilization. Keep the maximum calibration temperature at **50 °C**. Use at least three distinct fit temperatures per channel; four is recommended. Fit points are based on the original uncorrected values.
+5. Collect separate validation evidence around 35 °C. It must not be included in the fit. Review per-channel coefficients, range, point residuals, RMSE, maximum fit residual, and independent validation errors. The initial validation operator limit is 0.5 °C against the entered reference; it is a workflow criterion, not a guaranteed accuracy claim.
+6. Activate only after each intended channel has a passing independent validation. Activation is blocked during an active experiment. Reversion is available per channel. Both actions are recorded and apply to future readings; previously saved values are never rewritten.
+
+The accepted fit endpoints define the valid calibration range. Corrected values outside that range are extrapolations and are flagged. The software reports agreement with the reference instrument, not certified absolute accuracy. A linear fit cannot establish bath uniformity or compensate for probe placement, response lag, poor wiring, module mismatch, or an unknown reference error. Repeat calibration after changing a probe, module, or wiring. Profiles retain reference and per-channel hardware metadata, so record enough detail to identify each actual setup.

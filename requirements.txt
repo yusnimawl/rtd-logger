@@ -1,0 +1,4 @@
+dash>=2.17
+plotly>=5.20
+lgpio>=0.2.2.0
+spidev>=3.6

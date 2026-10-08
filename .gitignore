@@ -1,0 +1,39 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+rtd-logger.env
+*.pem
+*.key
+
+# Measurements and runtime artifacts: transfer separately from source code
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.csv
+*.log
+backups/
+.lgd-nfy*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+*~
